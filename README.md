@@ -1,10 +1,12 @@
 # 小言 AI 技能庫（xiaoyan-skills）
 
+**中文** | [English](README.en.md)
+
 這裡收錄「小言 AI」裡面可以獨立使用的 15 個技能。小言 AI 是一個在 Windows 上替使用者操作電腦的 AI 管家。
 
 每個技能都放在 `skills/` 底下自己的資料夾裡。每個資料夾都有：
 
-- 中文說明（README）
+- 中文說明（`README.md`）和完整的英文說明（`README.en.md`）
 - 可以直接執行的範例（`example.py`）
 - 測試
 
@@ -85,18 +87,5 @@ python -m pytest skills/scam-check   # 只測一個技能
 
 ## 貢獻
 
-歡迎提 issue 和 pull request，作法見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+歡迎提 issue 和 pull request，作法見 [CONTRIBUTING.md](CONTRIBUTING.md)。Issues and pull requests in English are welcome too.
 
----
-
-## English
-
-Fifteen self-contained skills taken out of **Xiaoyan AI** (小言 AI), a Windows computer-use assistant. Each folder under `skills/` is a small Python package with a README (Traditional Chinese, plus an English summary at the end), a runnable `example.py` and tests. None of them needs the rest of Xiaoyan or any AI service, and most run fully offline.
-
-The skills cover:
-
-- **Text and everyday tasks:** Taiwan scam-message signals, e-invoice QR parsing, messy Chinese numbers and statistics, lunar calendar and ROC dates, mortgage and income-tax estimates, spoken slip-of-the-tongue cleanup, API-key cleanup.
-- **Audio:** BS.1770 loudness, spectral-gating denoise, video sound effects.
-- **Video:** video stabilisation, script-to-subtitle alignment, numpy gl-transitions, confetti particles, text effects.
-
-MIT licensed. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,5 +1,7 @@
 # 電子發票 QR Code 解析（einvoice-qr）
 
+**中文** | [English](README.en.md)
+
 把台灣電子發票證明聯上兩個 QR Code 解碼出來的文字，轉成發票資料（號碼、日期、金額、統編、品項），並可選擇用財政部公布的中獎號碼對獎。
 
 ## 它能做什麼
@@ -102,14 +104,3 @@ python -m pytest skills/einvoice-qr
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。原始模組為 `app/agent/einvoice.py` 與 `app/agent/invoice_lottery.py`。發票 QR Code 格式依財政部「電子發票證明聯一維及二維條碼規格說明」。
-
-## English summary
-
-`einvoice-qr` parses the two QR codes printed on a Taiwan e-invoice proof
-(電子發票證明聯): invoice number, ROC date, random code, pre-tax and total amounts,
-buyer/seller tax IDs and the item list (Big5, UTF-8 or Base64), joining items that
-continue in the right-hand code and pairing codes by position when two receipts share a
-photo. `from_record` normalises invoice fields read from e-mail. An optional prize check
-parses the Ministry of Finance winning-numbers page and applies the published prize rules;
-`fetch_winning_numbers()` is the only function that goes online, and only when called
-without your own `get`. Standard library only; QR image decoding is not included.

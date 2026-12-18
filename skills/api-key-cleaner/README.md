@@ -1,5 +1,7 @@
 # API 金鑰清理與錯誤說明（api-key-cleaner）
 
+**中文** | [English](README.en.md)
+
 把使用者貼上的 AI API 金鑰（Gemini、OpenAI、Claude、OpenRouter）整理乾淨；貼錯東西時說出「你貼的是什麼」和正確做法，服務商拒絕時把錯誤翻成一句白話。
 
 ## 它能做什麼
@@ -90,14 +92,3 @@ python -m pytest skills/api-key-cleaner
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。原始模組為 `app/security/key_format.py`。
-
-## English summary
-
-`api-key-cleaner` cleans an AI API key pasted by an ordinary user (Gemini, OpenAI,
-Claude, OpenRouter): it removes full-width forms, invisible characters, quotes and line
-breaks and pulls a key out of a longer paste. When what was pasted is not a key (a Google
-project name or number, a masked tail, a URL, an OAuth token, a key resource path, a
-variable name, another provider's key) it says so in Traditional Chinese with how to copy
-the real key. `explain()` turns a provider's refusal (API_KEY_INVALID, expired, service
-disabled, location, restrictions) into one plain sentence. Standard library only; it
-never contacts a provider and never stores the key.

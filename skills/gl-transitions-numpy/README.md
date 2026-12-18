@@ -1,5 +1,7 @@
 # GL 轉場特效 numpy 版（gl-transitions-numpy）
 
+**中文** | [English](README.en.md)
+
 把 gl-transitions 的十種 GLSL 轉場改寫成 numpy + OpenCV，不需要 GPU，直接對兩張 RGB 影格算出中間畫面。
 
 ## 它能做什麼
@@ -116,13 +118,3 @@ shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
 ```
-
-## English summary
-
-Ten transitions from gl-transitions (MIT; each transition's original author is listed in
-the table above and in the module header) ported from GLSL to numpy, sampling the two
-pictures with `cv2.remap` (nearest-pixel fallback without OpenCV). `render(kind, a, b, p)`
-returns frame `p` (0..1) of the way from RGB picture `a` to `b`;
-`transition_frames(kind, a, b, frames)` returns a whole sequence. Kinds:
-directional_warp, zoom_through, cross_zoom, rgb_glitch, swirl, ripple, dreamy, burn,
-pixelize, blinds. Run `python example.py` to write sample PNG frames to `out/`.

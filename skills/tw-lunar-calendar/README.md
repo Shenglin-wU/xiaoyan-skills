@@ -1,5 +1,7 @@
 # 台灣農曆與民國年換算（tw-lunar-calendar）
 
+**中文** | [English](README.en.md)
+
 離線把國曆換成農曆、查春節／中秋等節日是哪一天、把「民國115年3月5日」這種寫法換成日期，不用上網、不用 AI 心算。
 
 ## 它能做什麼
@@ -91,7 +93,3 @@ python -m pytest skills/tw-lunar-calendar
 本技能來自「小言 AI」專案，以 MIT 授權釋出。
 
 農曆月首對照表是用 [lunar_python](https://github.com/6tail/lunar-python)（MIT 授權）一次產生後寫成固定資料，並以確定的日期（2020-01-25、2025-01-29、2026-02-17、2027-02-06 的農曆新年，2023 年閏二月、2025 年閏六月、2026 年中秋 2026-09-25）核對過。執行時不需要 lunar_python。
-
-## English summary
-
-Offline Taiwan calendar facts with no dependencies: Gregorian ↔ Chinese lunar dates for 2020-2040 (leap months marked), lunar festivals (春節, 中秋, 端午, 除夕 …) and fixed holidays, the next occurrence of a festival, 民國 (ROC) years and dates such as 「民國115年3月5日」 or 「115/3/5」, and the zodiac animal of a year. Outside the table the answer is `None`, never a guess. Relative phrases (明天, 下下週三) are not handled in this standalone version. The month table was generated once with lunar_python (MIT). Run the tests with `python -m pytest skills/tw-lunar-calendar`.

@@ -1,5 +1,7 @@
 # 台灣房貸試算與綜所稅估算（tw-loan-tax）
 
+**中文** | [English](README.en.md)
+
 在本機用 Python 算房貸每月本息（含寬限期）和台灣綜合所得稅的估算值，不上網查、不靠 AI 心算。
 
 > **重要：所得稅的結果只是「估算」，不是報稅建議。** 稅額標準是財政部公告的 **114 年度**（2025 年所得、2026 年 5 月申報）與 **115 年度**（2026 年所得、2027 年 5 月申報）的數字；115 年度的「基本生活費」尚未公告，暫用 114 年度的金額（213,000 元），結果會標註。正式報稅請以財政部報稅軟體與公告為準。
@@ -91,7 +93,3 @@ python -m pytest skills/tw-loan-tax
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。`estimate_from_salary` / `normalize_tax_year` 取自小言 AI 所得稅工具中不依賴其他模組的參數處理部分。稅額標準取自財政部公告的 114、115 年度數字。
-
-## English summary
-
-Local Taiwan money math with no dependencies. Mortgages: level-payment instalments, the interest-only grace period (寬限期) common in Taiwan, down payment, total interest, and amounts in 萬. Income tax (綜合所得稅): an **estimate** (not tax advice) from the Ministry of Finance figures for tax years 114 (2025 income, filed May 2026) and 115 (2026 income, filed May 2027; its basic living cost is not yet announced, so 114's is used and flagged), with exemptions, the standard and salary deductions, the basic-living-cost difference, progressive brackets, and for couples the cheapest of joint and separate salary taxation. Itemised and other special deductions are not modelled. Run the tests with `python -m pytest skills/tw-loan-tax`.

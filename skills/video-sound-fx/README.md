@@ -1,5 +1,7 @@
 # 影片音效（video-sound-fx）
 
+**中文** | [English](README.en.md)
+
 剪影片常用的七種音效：whoosh（咻）、swish（刷）、riser（漸強）用 numpy 即時合成；pop（啵）、ding（叮）、tick（滴答）、impact（重擊）播放內附的 CC0 錄音；並附上放進音軌、避免太密集、每支影片音效數量上限的工具。
 
 ## 它能做什麼
@@ -110,14 +112,3 @@ python -m pytest                           # 在 skills/video-sound-fx 資料夾
 本技能來自「小言 AI」專案，以 MIT 授權釋出。合成音效為自行撰寫。
 
 **第三方素材（THIRD-PARTY）：** `video_sound_fx/sfx/` 內的 15 個 .ogg 錄音由 Kenney（www.kenney.nl）製作，取自 *Interface Sounds 1.0* 與 *Impact Sounds* 兩個素材包，以 Creative Commons Zero（CC0 1.0，公眾領域）授權釋出：http://creativecommons.org/publicdomain/zero/1.0/ 。原始授權文字保留在 `sfx/Kenney-License.txt`，每個檔案對應的原始檔名列在 `sfx/README.md`。CC0 不要求標示出處，這裡仍然標示以示感謝。
-
-## English summary
-
-`video_sound_fx` makes seven sound effects for video editing at 48 kHz stereo: whoosh, swish and riser are
-synthesised with numpy (a band-pass whose centre sweeps over noise, with an envelope and a pan); pop, ding,
-tick and impact play one of 15 bundled CC0 recordings by Kenney, pitched ±5 % per use, falling back to a
-synthesised version when PyAV is missing or a file cannot be read. Each use is seeded so no two sound
-identical. Helpers: `mix_into()` adds `(seconds, kind)` events to a track (swells peak on their moment),
-`spaced()` drops effects too close together, `budget()` keeps at most one per 10 s of film (strongest kinds
-first), `write_wav()` saves with the standard library. Code: MIT. THIRD-PARTY: the .ogg files in
-`video_sound_fx/sfx/` are by Kenney (www.kenney.nl), CC0 1.0; licence text in `sfx/Kenney-License.txt`.

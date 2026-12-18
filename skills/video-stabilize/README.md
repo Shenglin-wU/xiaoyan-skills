@@ -1,5 +1,7 @@
 # 影片防手震（video-stabilize）
 
+**中文** | [English](README.en.md)
+
 用 OpenCV 把手持拍攝的晃動影片穩定下來：追蹤特徵點、用 RANSAC 找出鏡頭怎麼動、把路徑平滑化，並在裁切之前先試算一次，確認真的有變穩才動畫面。
 
 ## 它能做什麼
@@ -122,15 +124,3 @@ python -m pytest                            # 在 skills/video-stabilize 資料�
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。依教科書方法（Lucas-Kanade 光流、RANSAC 估計、路徑平滑）自行撰寫，沒有使用其他專案的程式碼。原本的分析快取放在小言的資料夾，這裡改成可選的 `cache_dir` 參數（預設不快取）；`stabilize_file` / `steady_frame` 是依小言剪輯器逐格套用修正的做法整理出來的獨立版本。
-
-## English summary
-
-`video_stabilize` steadies hand-held footage with OpenCV: corners are tracked frame to frame on a small grey
-copy (Lucas-Kanade), the camera move most agree on is found with RANSAC (shift + small turn about the centre),
-the accumulated path is smoothed (width chosen per stretch against the crop limit), and each frame is moved by
-the difference with one enlargement for the whole file (≤1.12x) so no edge shows. Already-steady footage is
-left alone, and a trial on the small copy keeps the picture whole when the gain would be under 25 %.
-`stabilize_file(src, dst)` writes a steadied copy (sound copied as is) and returns what was measured;
-`shake_of()` gives one number for how much a clip shakes; `for_file()` / `FileSteady.matrix(t)` /
-`steady_frame()` / `warp_yuv()` let you plug it into your own pipeline. The original disk cache is now an
-optional `cache_dir`. Not handled: rolling-shutter wobble, zoom shake, rotation metadata. MIT licence.

@@ -1,5 +1,7 @@
 # 音量響度測量與標準化（audio-loudness）
 
+**中文** | [English](README.en.md)
+
 依 ITU-R BS.1770-4 / EBU R128 測量一段聲音的整合響度（LUFS），並把整段混音調到指定響度，只用 numpy。
 
 ## 它能做什麼
@@ -104,12 +106,3 @@ python -m pytest                           # 在 skills/audio-loudness 資料夾
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。演算法依公開標準 ITU-R BS.1770-4 與 EBU R128 自行實作；K 加權濾波器的係數是標準本身的數值（與 pyloudnorm、libebur128 使用的相同），沒有複製這兩個專案的程式碼。
-
-## English summary
-
-`audio_loudness` measures integrated loudness (LUFS) per ITU-R BS.1770-4 / EBU R128 — K-weighting,
-400 ms blocks every 100 ms, absolute (-70 LUFS) and relative (-10 LU) gating — using numpy only (the filter
-is applied in the frequency domain, no scipy). `normalise()` sets a whole `(channels, n)` mix to a target
-(default -14 LUFS, what most video platforms play at) in place, rounding off peaks above -1 dBFS with a soft
-knee and never boosting more than 15 dB. Verified against EBU Tech 3341 calibration sines (within 0.1 LU).
-Not included: short-term/momentary loudness, LRA, true-peak, surround channel weights. MIT licence.

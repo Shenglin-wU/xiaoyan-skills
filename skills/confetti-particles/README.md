@@ -1,5 +1,7 @@
 # 彩帶與星光粒子特效（confetti-particles）
 
+**中文** | [English](README.en.md)
+
 在影片的一格畫面（numpy RGB 陣列）上畫出彩帶噴發或星光閃爍，同一時間點永遠畫出同一個樣子。
 
 ## 它能做什麼
@@ -110,13 +112,3 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
-
-## English summary
-
-Confetti and sparkle bursts drawn onto numpy RGB video frames. The particle model is a
-port of canvas-confetti (Kiril Vatev, ISC licence) with the per-tick velocity sum taken
-in closed form, so any frame is computed directly from the burst's start time and the
-same `seed` + time always gives the same picture. `draw(img, kind, elapsed, seed=,
-origin=)` returns the frame with the burst; `burst_frames(kind, width, height, fps=,
-background=)` returns every frame of one burst. Requires numpy and Pillow. Run
-`python example.py` to write sample PNG frames to `out/`.

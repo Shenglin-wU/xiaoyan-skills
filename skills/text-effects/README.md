@@ -1,5 +1,7 @@
 # 字體特效（text-effects）
 
+**中文** | [English](README.en.md)
+
 把文字本身畫成綜藝字、霓虹、漸層、立體、貼紙、柔光、白字黑邊等效果，不靠字後面的底色塊，壓在任何畫面上都看得清楚。
 
 ## 它能做什麼
@@ -144,16 +146,3 @@ python -m pytest
 本技能來自「小言 AI」專案，以 MIT 授權釋出。字效程式為原創，沒有移植第三方程式碼。
 `choose` 的比重參考小言 AI 對 100 支高流量短影音字幕樣式的觀察（白字黑邊最多，其次是彩色描邊與綜藝字）。
 範例使用的字型由你的作業系統提供，不隨本技能散布，授權依各字型而定。
-
-## English summary
-
-Letter effects drawn on the glyphs themselves, no box behind the words: variety-show
-(double outline + 3D drop), neon, gradient, extrude, sticker, glow and outline, plus a
-gleam that sweeps across the letters. Every look is built from stacked silhouettes of
-the text (offsets for depth, blur for glow, a vertical gradient for the fill).
-`render_text(text, font_path=None, size=96, look="variety", ...)` returns a transparent
-RGBA PIL image and finds a CJK font on Windows (Microsoft JhengHei), macOS (PingFang) or
-Linux (Noto Sans CJK), or uses the `TEXT_EFFECTS_FONT` environment variable.
-`compose(paint, ...)` is the lower-level API for your own layout; `choose(...)` picks a
-title and subtitle look from what a video shows. Requires numpy and Pillow. Emoji are not
-drawn. Run `python example.py` to write sample PNGs to `out/`.

@@ -1,5 +1,7 @@
 # 口語句子校正（spoken-cleanup）
 
+**中文** | [English](README.en.md)
+
 把語音辨識出來的中文句子整理成說話者真正的意思：去掉「嗯、呃、那個」，並套用說話者自己說的更正（「三點，不對，四點」→「四點」）。
 
 ## 它能做什麼
@@ -76,7 +78,3 @@ python -m pytest skills/spoken-cleanup
 本技能來自「小言 AI」專案，以 MIT 授權釋出。
 
 「先用規則、並保證結果只含說話者說過的字」的想法參考自開源聽寫工具 Umless（Apache-2.0）的文章；本技能沒有使用 Umless 的任何程式碼。
-
-## English summary
-
-Cleans up a spoken Chinese sentence before rule-based code reads it: removes hesitation sounds (嗯 / 呃 / 那個 / um) and applies the speaker's own mid-sentence corrections — 「下午三點，不對，四點」 becomes 「下午四點」, keeping everything else in place. Rules only, no model, with a guard that the result contains only characters the speaker said (no more of each than were said). Corrections the rules cannot place are never guessed: the sentence is returned unchanged and `has_open_correction()` says so, so a caller can hand it to a model or a person. Also includes a small Chinese-numeral parser (`to_int`, 0-99). Run the tests with `python -m pytest skills/spoken-cleanup`.

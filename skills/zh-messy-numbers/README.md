@@ -1,5 +1,7 @@
 # 雜亂中文數字解析與統計（zh-messy-numbers）
 
+**中文** | [English](README.en.md)
+
 把「1,200 元」「35.2萬」「1億2000萬」「約 3,500 元/坪」「−3%」「十二」這類台灣常見的雜亂數字讀成正確的數值，並在本機算出筆數、平均、中位數、最大最小與分組統計。
 
 ## 它能做什麼
@@ -118,13 +120,3 @@ python -m pytest skills/zh-messy-numbers
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。原始模組為 `app/agent/zh_numbers.py` 與 `app/agent/data_analysis.py`。
-
-## English summary
-
-`zh-messy-numbers` reads the messy numbers common in Taiwan text - thousands separators,
-full-width digits, currency signs, 元/坪 units, every kind of minus sign, percentages,
-萬/億/千 multipliers and compound amounts like 1億2000萬 - and computes count, sum, mean,
-median, min and max locally, including grouped statistics and element-wise ratios. It tells
-a stated count ("these 3") from the data, recognises a range (1 到 100) so callers do not
-average its endpoints, evaluates simple arithmetic safely without `eval`, and converts
-Chinese numerals 零..九十九 to int. Standard library only.

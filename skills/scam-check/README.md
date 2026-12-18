@@ -1,5 +1,7 @@
 # 詐騙訊號檢查（scam-check）
 
+**中文** | [English](README.en.md)
+
 把收到的簡訊、LINE 訊息或連結貼進來，在本機找出台灣常見的詐騙特徵並說明理由；它**永遠不會說「這是安全的」**。
 
 ## 它能做什麼
@@ -90,14 +92,3 @@ python -m pytest skills/scam-check
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。原始模組為 `app/agent/scam_check.py`，網址檢查取自 `app/agent/source_validator.py` 的一部分。
-
-## English summary
-
-`scam-check` is an offline, dependency-free check for the scam scripts most common in
-Taiwan (fake parcel, fake bank "cancel instalments", fake prosecutor, investment groups,
-OTP/credential requests, remote-access installs, impersonated family, prizes, private
-chat lures) plus link checks (shorteners, raw IP hosts, punycode lookalikes, and a sender
-name whose link is not that organisation's site). `analyse(text)` returns signals with
-reasons and a risk level; `summarise(result)` writes a Traditional Chinese explanation;
-`soften_safety_claim(text)` removes any sentence that asserts a message is safe. By design
-it never says a message is safe. Rule-based only: no network, no blacklist, no AI.

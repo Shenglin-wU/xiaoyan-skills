@@ -1,5 +1,7 @@
 # 講稿字幕對齊（script-subtitle-align）
 
+**中文** | [English](README.en.md)
+
 有講稿的影片，字幕用講稿上的正確文字，時間則用語音辨識聽到的時間——辨識聽錯的人名、數字、專有名詞都會換回講稿的寫法。
 
 ## 它能做什麼
@@ -90,7 +92,3 @@ python -m pytest skills/script-subtitle-align
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。選用套件：OpenCC Python 版（opencc-python-reimplemented，Apache-2.0）、python-docx（MIT）、pypdf（BSD）；本技能不包含它們的程式碼。
-
-## English summary
-
-Aligns a written script to speech-recognition word timings, so subtitles use the script's exact words (names, numbers and terms the recogniser misheard are replaced) with the times the voice gave. Matched characters take the heard time; misheard stretches take the script's words over the heard time; a few dropped characters are timed between neighbours; skipped passages are left out; unscripted asides are kept as heard and reported; lines said twice are reported and shown in the script's words. English words are one token. A script that is not this talk is refused (`{}`). The core is standard-library only; OpenCC (Simplified/Traditional matching), python-docx (.docx scripts) and pypdf (.pdf scripts) are optional. Run the tests with `python -m pytest skills/script-subtitle-align`.

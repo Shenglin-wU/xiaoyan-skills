@@ -1,5 +1,7 @@
 # 背景底噪消除（audio-denoise）
 
+**中文** | [English](README.en.md)
+
 用「頻譜閘門」（spectral gating）把人聲底下穩定的背景噪音（冷氣、風扇、車流、手機麥克風的嘶聲）壓低，人聲不動；找不到穩定噪音可學時會拒絕並說明原因，只用 numpy。
 
 ## 它能做什麼
@@ -111,14 +113,3 @@ python -m pytest                          # 在 skills/audio-denoise 資料夾�
 ## 出處與授權
 
 本技能來自「小言 AI」專案，以 MIT 授權釋出。依教科書的頻譜閘門方法自行撰寫，沒有使用其他專案的程式碼。
-
-## English summary
-
-`audio_denoise` turns down steady background noise (air conditioner, fan, traffic, phone hiss) under a
-voice with spectral gating in numpy. It learns a noise profile from the quietest tenth of the recording
-(the pauses), gates each frequency that holds little more than that, opens instantly and releases over
-~35 ms, and never goes below a floor. It refuses — and says why (`no_quiet_parts`, `clean`, `silent`,
-`too_short`) — when there is no steady noise to learn (music or a crowd throughout). `reduce_noise()` does it
-in one call and reports the pause level before/after and the voice change; `profile_from()` + `apply()`
-work on chunks or memmaps for long files. Not AI denoising; changing noise (wind, passing cars) is not
-handled. MIT licence.
