@@ -1,0 +1,4 @@
+# All optional:
+opencc-python-reimplemented>=0.1.7   # compare Simplified and Traditional Chinese alike
+python-docx>=1.0                     # read a .docx script
+pypdf>=4.0                           # read a .pdf script
