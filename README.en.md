@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-This repository collects 19 skills taken out of **Xiaoyan AI** (小言 AI). Each one can be used on its own. Xiaoyan AI is an assistant that operates a Windows computer on the user's behalf.
+This repository collects 19 skills taken out of **Xiaoyan AI** (小言 AI). Each one can be used on its own. Xiaoyan AI is an assistant that operates a Windows computer on the user's behalf; its complete source code is in [xiaoyan-ai](https://github.com/Shenglin-wU/xiaoyan-ai).
 
 Each skill lives in its own folder under `skills/`. Every folder has:
 

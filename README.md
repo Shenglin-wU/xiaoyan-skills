@@ -2,7 +2,7 @@
 
 **中文** | [English](README.en.md)
 
-這裡收錄「小言 AI」裡面可以獨立使用的 19 個技能。小言 AI 是一個在 Windows 上替使用者操作電腦的 AI 管家。
+這裡收錄「小言 AI」裡面可以獨立使用的 19 個技能。小言 AI 是一個在 Windows 上替使用者操作電腦的 AI 管家，完整原始碼在 [xiaoyan-ai](https://github.com/Shenglin-wU/xiaoyan-ai)。
 
 每個技能都放在 `skills/` 底下自己的資料夾裡。每個資料夾都有：
 
