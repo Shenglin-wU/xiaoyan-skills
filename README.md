@@ -2,7 +2,7 @@
 
 **中文** | [English](README.en.md)
 
-這裡收錄「小言 AI」裡面可以獨立使用的 15 個技能。小言 AI 是一個在 Windows 上替使用者操作電腦的 AI 管家。
+這裡收錄「小言 AI」裡面可以獨立使用的 19 個技能。小言 AI 是一個在 Windows 上替使用者操作電腦的 AI 管家。
 
 每個技能都放在 `skills/` 底下自己的資料夾裡。每個資料夾都有：
 
@@ -10,7 +10,7 @@
 - 可以直接執行的範例（`example.py`）
 - 測試
 
-用某一個技能，不需要安裝小言，也不需要其他技能。大部分技能只用 Python 標準函式庫或 numpy，**不連網、不呼叫任何 AI**。
+用某一個技能，不需要安裝小言，也不需要其他技能。大部分技能只用 Python 標準函式庫或 numpy，**不連網、不呼叫任何 AI**（screen-vision 例外：它會把截圖交給你自己選的視覺 AI）。
 
 授權：MIT（見 [LICENSE](LICENSE)）。少數技能內含第三方程式或素材，各自的授權寫在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和該技能的 README 裡。
 
@@ -46,6 +46,15 @@
 | [confetti-particles](skills/confetti-particles) | 在影格上畫彩帶噴發或星光閃爍。同一個時間點畫出來的畫面每次都一樣，任何一格都能單獨算出來。 |
 | [text-effects](skills/text-effects) | 字體特效，包括綜藝字、霓虹、漸層、立體、貼紙、柔光、白字黑邊和掃光。字後面不墊色塊，壓在任何畫面上都看得清楚。 |
 
+### 視覺（看懂畫面）
+
+| 技能 | 做什麼 |
+|---|---|
+| [screen-vision](skills/screen-vision) | 讓 AI 看懂螢幕截圖、找出該點的位置：在截圖上標出編號給 AI 看（Set-of-Mark），把 AI 回答的 0–1000 座標換成真正的螢幕像素（處理 DPI 縮放），並排除廣告、挑出最適合的目標。要用哪一個視覺 AI 由你決定（傳入自己的函式，或附的 Gemini 小工具）。**它只負責看和算，不會點擊。** |
+| [windows-ocr](skills/windows-ocr) | 用 Windows 10/11 內建的 OCR 讀出圖片裡的中英文，不用安裝模型，圖片也不會上傳。 |
+| [face-blur](skills/face-blur) | 用 Windows 內建的人臉偵測，替圖片或影片裡的臉打馬賽克。會回報檢查了幾格、幾格有臉，不會宣稱每一張臉都找到了。 |
+| [image-enhance](skills/image-enhance) | 把模糊、太小的海報、DM、照片處理到可以印刷：真的補出像素並存成 300 DPI，可以直接指定要印幾公分。不用生成式 AI，海報上的字不會被改寫。 |
+
 ## 怎麼用
 
 需要 Python 3.10 以上。以 `scam-check` 為例：
@@ -73,7 +82,7 @@ print(summarise(result))  # 這則很可能是詐騙，有幾個常見的詐騙�
 
 ```bash
 pip install pytest numpy Pillow opencv-python av
-python -m pytest            # 在 repo 根目錄執行全部測試（357 個）
+python -m pytest            # 在 repo 根目錄執行全部測試（444 個）
 python -m pytest skills/scam-check   # 只測一個技能
 ```
 
@@ -83,7 +92,7 @@ python -m pytest skills/scam-check   # 只測一個技能
 
 - **不假裝成功。** 做不到就直接說做不到，並說明原因。例如降噪找不到穩定的噪音會拒絕；防手震試算後如果沒有明顯變穩，就不裁切；詐騙檢查不會宣稱任何東西是安全的。
 - **數字由程式計算。** 平均、稅額、響度這些數字都由程式算，不交給語言模型心算。
-- **不連網，保護隱私。** 除了對獎要下載中獎號碼，其他技能都在本機執行。使用者貼進來的訊息常常是他當天交出去最敏感的東西。
+- **不連網，保護隱私。** 除了對獎要下載中獎號碼、screen-vision 會把截圖交給你選的視覺 AI，其他技能都在本機執行。使用者貼進來的訊息常常是他當天交出去最敏感的東西。
 
 ## 貢獻
 

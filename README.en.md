@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-This repository collects 15 skills taken out of **Xiaoyan AI** (小言 AI). Each one can be used on its own. Xiaoyan AI is an assistant that operates a Windows computer on the user's behalf.
+This repository collects 19 skills taken out of **Xiaoyan AI** (小言 AI). Each one can be used on its own. Xiaoyan AI is an assistant that operates a Windows computer on the user's behalf.
 
 Each skill lives in its own folder under `skills/`. Every folder has:
 
@@ -10,7 +10,7 @@ Each skill lives in its own folder under `skills/`. Every folder has:
 - a runnable example (`example.py`)
 - tests
 
-To use a skill you do not need to install Xiaoyan, and you do not need any of the other skills. Most skills use only the Python standard library or numpy, and **make no network requests and call no AI service**.
+To use a skill you do not need to install Xiaoyan, and you do not need any of the other skills. Most skills use only the Python standard library or numpy, and **make no network requests and call no AI service** (screen-vision is the exception: it sends a screenshot to the vision model you choose).
 
 Licence: MIT (see [LICENSE](LICENSE)). A few skills include third-party code or assets. Their licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in each skill's README.
 
@@ -46,6 +46,15 @@ Licence: MIT (see [LICENSE](LICENSE)). A few skills include third-party code or 
 | [confetti-particles](skills/confetti-particles) | Draws a confetti burst or a sparkle on a video frame. The same moment always gives the same picture, so any single frame can be computed on its own. |
 | [text-effects](skills/text-effects) | Lettering effects: variety-show style, neon, gradient, 3D extrude, sticker, glow, white with a black edge, and a moving gleam. There is no colour box behind the letters, so they stay readable over any picture. |
 
+### Vision (understanding the screen)
+
+| Skill | What it does |
+|---|---|
+| [screen-vision](skills/screen-vision) | Lets an AI model understand a screenshot and find where to click. It draws numbered marks on the screenshot for the model to refer to (Set-of-Mark), turns the model's 0–1000 coordinates into real screen pixels (handling DPI scaling), and picks the best target while leaving out ads. You choose the vision model: pass in your own function, or use the bundled Gemini helper. **It only looks and calculates; it never clicks.** |
+| [windows-ocr](skills/windows-ocr) | Reads Chinese and English text in a picture with the OCR built into Windows 10/11. Nothing to install and nothing is uploaded. |
+| [face-blur](skills/face-blur) | Pixelates faces in pictures and videos with the face detector built into Windows. It reports how many frames were checked and how many had faces, and never claims every face was found. |
+| [image-enhance](skills/image-enhance) | Makes blurry or small posters, flyers and photos printable. It really adds pixels, saves at 300 DPI, and can size the output to a print size in centimetres. It uses no generative AI, so the words on a poster are never rewritten. |
+
 ## How to use
 
 You need Python 3.10 or later. Using `scam-check` as an example:
@@ -74,7 +83,7 @@ Each skill's README documents the full API, the return formats, the limits and e
 
 ```bash
 pip install pytest numpy Pillow opencv-python av
-python -m pytest            # all tests from the repository root (357)
+python -m pytest            # all tests from the repository root (444)
 python -m pytest skills/scam-check   # one skill only
 ```
 
@@ -84,7 +93,7 @@ These skills come from Xiaoyan AI and follow its rules:
 
 - **Never pretend to succeed.** If something cannot be done, the skill says so and says why. Denoise refuses when there is no steady noise to learn from. Stabilisation does not crop when the trial shows no clear gain. The scam check never claims that anything is safe.
 - **Numbers are computed in code.** Averages, tax and loudness are calculated by the program. A language model is never asked to do the arithmetic in its head.
-- **Offline and private.** Everything runs on your own machine, except the e-invoice prize check, which downloads the winning numbers. A message someone pastes in is often the most sensitive thing they hand over all day.
+- **Offline and private.** Everything runs on your own machine, except the e-invoice prize check, which downloads the winning numbers, and screen-vision, which sends a screenshot to the vision model you choose. A message someone pastes in is often the most sensitive thing they hand over all day.
 
 ## Contributing
 
