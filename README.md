@@ -49,7 +49,7 @@
 需要 Python 3.10 以上。以 `scam-check` 為例：
 
 ```bash
-git clone https://github.com/<你的帳號>/xiaoyan-skills.git
+git clone https://github.com/Shenglin-wU/xiaoyan-skills.git
 cd xiaoyan-skills/skills/scam-check
 pip install -r requirements.txt     # 這個技能只用標準函式庫，檔案是空的
 python example.py
